@@ -1,0 +1,21 @@
+{
+	"name": "api",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node --env-file=.env --watch index.js",
+		"start": "node --env-file=.env index.js"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"packageManager": "pnpm@10.19.0",
+	"dependencies": {
+		"cors": "^2.8.6",
+		"env": "^0.0.2",
+		"express": "^5.2.1",
+		"openai": "^6.17.0"
+	}
+}
