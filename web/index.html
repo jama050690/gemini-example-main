@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/svg+xml" href="/vite.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>AI Chatbot</title>
+	</head>
+	<body>
+		<div id="app">
+			<header class="header">
+				<div class="header-content">
+					<div class="header-text">
+						<h1>AI Chatbot</h1>
+						<p>O'zbekcha yoki inglizcha yozing</p>
+					</div>
+					<button id="theme-toggle" class="theme-toggle" title="Qorong'u/Yorug' rejim">
+						<span class="theme-icon">🌙</span>
+					</button>
+				</div>
+			</header>
+
+			<div id="chat" class="chat-container">
+				<div class="messages-container">
+					<ul id="messages" class="messages"></ul>
+				</div>
+
+				<div class="input-container">
+					<input id="image-input" type="file" accept="image/*" hidden />
+					<div class="input-wrapper">
+						<button id="image-btn" class="attach-button" type="button" title="Rasm biriktirish" aria-label="Rasm biriktirish">
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M21.44 11.05 12.25 20.24a6 6 0 1 1-8.49-8.49L13.66 1.86a4 4 0 1 1 5.66 5.66L9.42 17.41a2 2 0 1 1-2.83-2.83l8.49-8.48" />
+							</svg>
+						</button>
+						<textarea id="textarea" placeholder="Xabaringizni yozing..."></textarea>
+						<button id="send-btn" class="send-button">Yuborish</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script type="module" src="/src/main.js"></script>
+	</body>
+</html>
