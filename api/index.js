@@ -1,20 +1,33 @@
 import express from "express"
 import cors from "cors"
+<<<<<<< HEAD
 import { GoogleGenerativeAI } from "@google/generative-ai"
 
 const PORT = process.env.PORT || 3_000
 const MODEL_NAME = process.env.GEMINI_MODEL || "gemini-2.5-flash"
+=======
+import OpenAI from "openai"
+
+const PORT = process.env.PORT || 3_000
+>>>>>>> a02ced5e78a0b7b3b4c5439013badce2b158a159
 
 const app = express()
 
 app.use( express.json() )
 
+<<<<<<< HEAD
 if ( !process.env.GEMINI_API_KEY ) {
 	console.warn( "GEMINI API KEY is missing. /prompt will return 500 until it is configured." )
 }
 
 const genAI = new GoogleGenerativeAI( process.env.GEMINI_API_KEY )
 const model = genAI.getGenerativeModel({ model: MODEL_NAME })
+=======
+const client = new OpenAI( {
+	apiKey: process.env.GROQ_API_KEY,
+	baseURL: "https://api.groq.com/openai/v1",
+} )
+>>>>>>> a02ced5e78a0b7b3b4c5439013badce2b158a159
 
 const context = []
 
@@ -27,6 +40,7 @@ app.get( "/", ( req, res ) => {
 
 app.post( "/prompt", async ( req, res ) => {
 
+<<<<<<< HEAD
 	try {
 		const { prompt = "", image = null } = req.body || {}
 		const userPrompt = typeof prompt === "string" ? prompt.trim() : ""
@@ -93,3 +107,22 @@ app.post( "/prompt", async ( req, res ) => {
 } )
 
 app.listen( PORT, () => console.log( `Server ready at: ${ PORT } (model: ${ MODEL_NAME })`) )
+=======
+	const { prompt } = req.body
+
+	context.push( { role: "user", content: prompt } )
+
+	const response = await client.chat.completions.create( {
+		model: "openai/gpt-oss-20b",
+		messages: context,
+		max_tokens: 1024,
+	} )
+
+	const assistantMessage = response.choices[0].message.content
+	context.push( { role: "assistant", content: assistantMessage } )
+
+	res.send( { answer: assistantMessage } )
+} )
+
+app.listen( PORT, () => console.log( `Server ready at: ${ PORT }`) )
+>>>>>>> a02ced5e78a0b7b3b4c5439013badce2b158a159

@@ -13,7 +13,10 @@
 	"license": "ISC",
 	"packageManager": "pnpm@10.19.0",
 	"dependencies": {
+<<<<<<< HEAD
 		"@google/generative-ai": "^0.21.0",
+=======
+>>>>>>> a02ced5e78a0b7b3b4c5439013badce2b158a159
 		"cors": "^2.8.6",
 		"env": "^0.0.2",
 		"express": "^5.2.1",

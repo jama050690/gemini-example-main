@@ -3,4 +3,7 @@ dist
 .env
 .DS_Store
 /**/pnpm-lock.yaml
+<<<<<<< HEAD
 api/.git-broken-backup/
+=======
+>>>>>>> a02ced5e78a0b7b3b4c5439013badce2b158a159

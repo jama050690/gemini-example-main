@@ -5,6 +5,7 @@ import { markdown } from "markdown"
 const textarea = document.getElementById( "textarea" )
 const messages = document.getElementById( "messages" )
 const sendBtn = document.getElementById( "send-btn" )
+<<<<<<< HEAD
 const imageBtn = document.getElementById( "image-btn" )
 const imageInput = document.getElementById( "image-input" )
 const themeToggle = document.getElementById( "theme-toggle" )
@@ -40,17 +41,38 @@ async function handleSend() {
 	textarea.focus()
 
 	await sendPrompt( text, imagePayload )
+=======
+const themeToggle = document.getElementById( "theme-toggle" )
+const themeIcon = document.querySelector( ".theme-icon" )
+
+function handleSend() {
+	const text = textarea.value.trim()
+	if ( text ) {
+		createMessageItem( text, { type: "user" } )
+		sendPrompt( text )
+		textarea.value = ""
+		textarea.focus()
+	}
+>>>>>>> a02ced5e78a0b7b3b4c5439013badce2b158a159
 }
 
 textarea.onkeyup = event => {
 	if ( event.code === "Enter" && !event.shiftKey ) {
 		event.preventDefault()
+<<<<<<< HEAD
 		void handleSend()
+=======
+		handleSend()
+>>>>>>> a02ced5e78a0b7b3b4c5439013badce2b158a159
 	}
 }
 
 sendBtn.onclick = () => {
+<<<<<<< HEAD
 	void handleSend()
+=======
+	handleSend()
+>>>>>>> a02ced5e78a0b7b3b4c5439013badce2b158a159
 }
 
 window.addEventListener( "keyup", event => {
@@ -85,6 +107,7 @@ themeToggle.onclick = toggleTheme
 // Initialize theme on page load
 initTheme()
 
+<<<<<<< HEAD
 imageBtn.onclick = () => imageInput.click()
 imageInput.onchange = handleImageChange
 
@@ -188,6 +211,21 @@ async function sendPrompt( promptText, imagePayload = null ) {
 	finally {
 		setSendingState( false )
 	}
+=======
+async function sendPrompt( promptText ) {
+
+	const response = await fetch( "http://localhost:3000/prompt", {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json",
+		},
+		body: JSON.stringify( { prompt: promptText } )
+	} )
+
+	const json = await response.json()
+
+	createMessageItem( json.answer, { type: "bot" } )
+>>>>>>> a02ced5e78a0b7b3b4c5439013badce2b158a159
 }
 
 function createMessageItem( message, options ) {
@@ -196,6 +234,7 @@ function createMessageItem( message, options ) {
 
 	const content = document.createElement( "div" )
 	content.className = "message-content"
+<<<<<<< HEAD
 
 	if ( options.imageUrl ) {
 		const image = document.createElement( "img" )
@@ -210,6 +249,9 @@ function createMessageItem( message, options ) {
 		text.innerHTML = markdown.toHTML( message )
 		content.appendChild( text )
 	}
+=======
+	content.innerHTML = markdown.toHTML( message )
+>>>>>>> a02ced5e78a0b7b3b4c5439013badce2b158a159
 
 	const label = document.createElement( "div" )
 	label.className = "message-label"
